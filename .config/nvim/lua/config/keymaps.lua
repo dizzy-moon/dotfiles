@@ -10,7 +10,6 @@ vim.keymap.set("n", "<leader>eh", "<cmd>edit + $ZDOTDIR/zsh_history<cr>", { desc
 vim.keymap.set("n", "<leader>ez", "<cmd>edit $ZDOTDIR/.zshrc<cr>", { desc = "Edit .zshrc" })
 vim.keymap.set("n", "<leader>ee", "<cmd>edit $ZDOTDIR/.zshenv<cr>", { desc = "Edit .zshenv" })
 vim.keymap.set("n", "<leader>ep", "<cmd>edit + ~/.config/nvim/notes/os-install/packages-pacman.txt<cr>", { desc = "Edit packages" })
-vim.keymap.set("n", "<leader>en", "<cmd>edit ~/.config/nvim/notes/notes.md<cr>", { desc = "Edit notes" })
 vim.keymap.set("n", "<leader>ei", "<cmd>edit ~/.config/niri/config.kdl<cr>", { desc = "Edit niri" })
 
 vim.keymap.set("n", "<leader>cx", "<cmd>luafile %<cr>", { desc = "E[x]ecute lua" })

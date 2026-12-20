@@ -31,6 +31,7 @@ return {
     { "<leader>fb",       function() require("fzf-lua").builtin() end, "n", desc = "Builtin Commands", },
     { "<leader>fh",       function() require("fzf-lua").helptags() end, "n", desc = "Help", },
     { "<leader>fm",       function() require("fzf-lua").manpages() end, "n", desc = "Manpages", },
+    { "<leader>fn",       function() require("fzf-lua").files({ cwd = vim.fn.stdpath("config") .. "/notes" }) end, "n", desc = "Notes", },
     { "<leader>fw",       function() require("fzf-lua").grep_cword() end, "n", desc = "Current Word", },
     { "<leader>fW",       function() require("fzf-lua").grep_cWORD() end, "n", desc = "Current WORD", },
     { "<leader>fr",       function() require("fzf-lua").resume() end, "n", desc = "Resume Find", },
