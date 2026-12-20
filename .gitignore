@@ -1,0 +1,9 @@
+*
+!.gitignore
+!.rgignore
+
+!.config/
+!.local/
+!.local/share/
+!.local/share/color-schemes/
+!.local/share/color-schemes/tokyonight.colors
