@@ -1,0 +1,7 @@
+--no-playlist
+--embed-metadata
+-x
+--audio-format best
+-f bestaudio
+-o ~/Downloads/%(uploader)s_%(title)s.%(ext)s
+

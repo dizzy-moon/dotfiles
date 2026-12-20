@@ -1,0 +1,18 @@
+schema_version = 1
+
+[browser]
+always_show_full_path = true
+always_show_status_bar = true
+calculate_folder_sizes = false
+chooser_show_hidden = true
+color_scheme = "dark"
+corner_radius_scale = 0.3
+list_icon_size = 16
+show_hidden = true
+show_preview = true
+single_click_location_edit = true
+single_window = true
+terminal_command = "wezterm"
+thumbnail_policy = "never"
+typing_mode = "typeahead"
+view_mode = "list"

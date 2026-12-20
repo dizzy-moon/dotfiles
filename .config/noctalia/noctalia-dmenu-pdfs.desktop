@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Search pdf
+Comment=Search ~/Pdfs/
+Exec=sh -c 'find /home/moon/Pdfs/ -type f | noctalia dmenu | xargs -r xdg-open'
+Terminal=false
+Type=Application
+Icon=noctalia
+Categories=Utility;
+

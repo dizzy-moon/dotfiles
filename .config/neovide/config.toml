@@ -1,0 +1,27 @@
+fork = false
+frame = "full"
+idle = true
+maximized = false
+mouse-cursor-icon = "arrow"
+no-multigrid = false
+srgb = false
+tabs = true
+theme = "auto"
+title-hidden = true
+vsync = true
+wsl = false
+
+[font]
+size = 10
+hinting = "full"
+edging = "antialias"
+
+[[font.normal]]
+family = "Hack Nerd Font"
+style = "Regular"
+
+[box-drawing]
+mode = "font-glyph"
+
+[box-drawing.sizes]
+default = [1, 3]

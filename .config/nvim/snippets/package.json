@@ -1,0 +1,23 @@
+{
+	"contributes": {
+		"snippets": [
+			{
+				"language": "lua",
+				"path": "./lua.json"
+			},
+      {
+				"language": "editorconfig",
+				"path": "./editorconfig.json"
+			},
+      {
+				"language": "sh",
+				"path": "./sh.json"
+			},
+      {
+				"language": "make",
+				"path": "./make.json"
+			}
+		]
+	},
+	"name": "dzm-snippets"
+}

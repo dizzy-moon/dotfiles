@@ -1,0 +1,23 @@
+
+input {
+
+  keyboard {
+    numlock
+    repeat-delay 225
+    repeat-rate 50
+    xkb {
+    }
+  }
+
+  touchpad {
+    tap
+    natural-scroll
+  }
+
+  mouse {
+    accel-profile "flat"
+    accel-speed 1.0
+    scroll-factor 2.0
+  }
+
+}

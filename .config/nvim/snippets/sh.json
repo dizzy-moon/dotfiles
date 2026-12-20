@@ -1,0 +1,10 @@
+{
+  "dzm-var": {
+    "body": [
+      "${1:varname}=\"${2|one,two,three|}\""
+    ],
+    "prefix": ["var"],
+    "description": "insert a variable"
+  }
+}
+

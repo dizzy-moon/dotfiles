@@ -1,0 +1,87 @@
+
+window-rule {
+  geometry-corner-radius 3
+  clip-to-geometry true
+  open-maximized false
+  background-effect {
+    blur false
+    xray false
+  }
+}
+
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
+window-rule {
+  match app-id="btop-floating"
+  open-maximized true
+}
+
+window-rule {
+  match app-id="de.haeckerfelix.Shortwave"
+  open-floating true
+}
+
+window-rule {
+  match app-id="scrcpy"
+  open-floating true
+}
+
+window-rule {
+  match app-id="org.strawberrymusicplayer.strawberry"
+  open-floating true
+}
+
+window-rule {
+  match app-id="firefox" title="^Library$"
+  open-floating true
+  default-column-width { fixed 800; }
+  default-window-height { fixed 600; }
+}
+
+window-rule {
+  match app-id="feh"
+  open-floating true
+}
+
+window-rule {
+  match app-id="cachyos-pi"
+  open-floating true
+  default-column-width { fixed 1715; }
+  default-window-height { fixed 870; }
+}
+
+window-rule {
+  match app-id="KeePassXC"
+  open-floating true
+  default-column-width { fixed 1280; }
+  default-window-height { fixed 720; }
+}
+
+window-rule {
+  match app-id="steam"
+  open-floating true
+}
+
+window-rule {
+  match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+  default-floating-position x=10 y=10 relative-to="bottom-right"
+  open-focused false
+}
+
+layer-rule {
+  match namespace="^noctalia-wallpaper"
+  place-within-backdrop true
+}
+
+layer-rule {
+  match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+  background-effect {
+    xray false
+    blur false
+  }
+}

@@ -1,0 +1,55 @@
+
+layout {
+  gaps 3
+  center-focused-column "never"
+  default-column-display "normal"
+  background-color "transparent"
+
+  preset-column-widths {
+    proportion 0.5
+    proportion 1.0
+  }
+
+  default-column-width {
+    proportion 0.5;
+  }
+
+  preset-window-heights {
+    proportion 1.0;
+  }
+
+  focus-ring {
+    on
+    width 1
+    active-color "#7aa2f7"
+    inactive-color "#1a1b26"
+    urgent-color "#e43937"
+  }
+
+  border {
+    off
+    active-color "#7aa2f7"
+    inactive-color "#1a1b26"
+    urgent-color "#e43937"
+  }
+
+  shadow {
+    off
+  }
+
+  tab-indicator {
+    off
+    active-color "#7aa2f7"
+    inactive-color "#c0caf5"
+    urgent-color "#e43937"
+  }
+
+  insert-hint {
+    off
+  }
+
+  struts {
+  }
+
+}
+

@@ -1,0 +1,38 @@
+{
+  "makec": {
+    "body": [
+      "# generate compile_commands.json with 'make clean; bear -- make'",
+      "CC			:=	gcc",
+      "CDIALECT	:=	c23",
+      "CFLAGS		:=	-O0 -Wall -Wextra -Werror -pedantic -std=\\${CDIALECT} -Iinclude -g",
+      "# CFLAGS		:=	-O2 -Wall -Wextra -Werror -pedantic -std=\\${CDIALECT} -DNDEBUG",
+      "LDFLAGS		:=	-lm",
+      "SRC_DIR		:=	src",
+      "OBJ_DIR		:=	build",
+      "BIN_DIR		:=	bin",
+      "TARGET		:=	\\${BIN_DIR}/main",
+      "",
+      "SRCS		:=	\\${wildcard \\${SRC_DIR}/*.c}",
+      "OBJS		:=	\\${patsubst \\${SRC_DIR}/%.c, \\${OBJ_DIR}/%.o, \\${SRCS}}",
+      "",
+      "all: \\${TARGET}",
+      "",
+      "\\${TARGET}: \\${OBJS} | \\${BIN_DIR}",
+      "	\\${CC} \\${OBJS} -o \\$@ \\${LDFLAGS}",
+      "",
+      "\\${OBJ_DIR}/%.o: \\${SRC_DIR}/%.c | \\${OBJ_DIR}",
+      "	\\${CC} \\${CFLAGS} -c \\$< -o \\$@",
+      "",
+      "\\${BIN_DIR} \\${OBJ_DIR}:",
+      "	mkdir -p \\$@",
+      "",
+      "clean:",
+      "	rm -rf \\${OBJ_DIR} \\${BIN_DIR}",
+      "",
+      ".PHONY: all clean",
+      ""
+    ],
+    "prefix": "makec"
+  }
+}
+

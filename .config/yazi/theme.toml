@@ -1,0 +1,5 @@
+# ya pkg add BennyOe/tokyo-night
+
+[flavor]
+use = "tokyo-night"
+dark = "tokyo-night"

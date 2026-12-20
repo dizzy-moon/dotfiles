@@ -1,0 +1,35 @@
+[user]
+	name = Moon Din
+	email = 202343007+dizzy-moon@users.noreply.github.com
+[core]
+    editor = "nvim"
+    sparseCheckout = true
+[gui]
+    editor = neovide
+[init]
+	defaultBranch = main
+[color]
+    ui = auto
+    status = auto
+    branch = auto
+    interactive = auto
+    diff = auto
+[diff]
+    tool = nvim_difftool
+    guitool = meld
+[merge]
+    tool = nvim_difftool
+    guitool = meld
+[difftool]
+    guiDefault = false
+    prompt = false
+[difftool "nvimdiff"]
+    cmd = "nvim -d \"$REMOTE\" \"$LOCAL\""
+[difftool "nvim_difftool"]
+    cmd = "nvim -c \"packadd nvim.difftool\" -d \"$REMOTE\" \"$LOCAL\""
+[mergetool]
+    guiDefault = false
+    prompt = false
+[mergetool "nvimdiff"]
+    cmd = "nvim -d \"$REMOTE\" \"$LOCAL\""
+

@@ -1,0 +1,5 @@
+--no-playlist
+--embed-metadata
+--merge-output-format mp4
+-f "bestvideo[height<=720]+bestaudio/best[height<=720]"
+-o ~/Downloads/%(uploader)s_%(title)s.%(ext)s

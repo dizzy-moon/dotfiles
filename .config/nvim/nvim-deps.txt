@@ -1,0 +1,14 @@
+git
+lazygit
+lua51
+luarocks
+python-pip
+python-pipx
+python-virtualenv
+nodejs
+npm
+fd
+ripgrep
+ripgrep-all
+fzf
+neovide

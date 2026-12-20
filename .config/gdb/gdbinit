@@ -1,0 +1,61 @@
+
+set disassembly-flavor intel
+
+set debuginfod enabled on
+
+#switch to ncurses mode 
+tui enable
+set tui border-kind acs
+set tui border-mode half
+set tui active-border-mode bold
+set tui mouse-events off
+
+#compact source
+set tui compact-source on
+#create new layouts
+tui new-layout default {-horizontal src 1 asm 1 regs 1} 2 cmd 1 status 0 
+tui new-layout asm_reg {-horizontal asm 1 regs 1} 2 cmd 1 status 0 
+#switch to layout
+tui layout default
+#focus on command window
+tui focus cmd
+#display general registers in regs window
+tui reg general
+
+#allow per project .gdbinit
+set auto-load safe-path /
+
+#use qq to exit without confirmation
+define qq
+    set confirm off
+    quit
+end
+
+define xargv
+    eval "x/%ds *(char***)$rsi", $arg0
+end
+
+document xargv
+    Examines the specified number of string arguments inside the $rdi register.
+    Usage: xargv <number_of_elements>
+end
+
+# In TUI mode "ctrl-x s" enables TUI single key mode
+#   c   continue
+#   C   reverse-continue
+#   d   down
+#   f   finish
+#   F   reverse-finish
+#   n   next
+#   N   reverse-next
+#   o   nexti. The shortcut letter ‘o’ stands for “step Over”.
+#   O   reverse-nexti
+#   q   exit the SingleKey mode.
+#   r   run
+#   s   step
+#   S   reverse-step
+#   i   stepi. The shortcut letter ‘i’ stands for “step Into”.
+#   I   reverse-stepi
+#   u   up
+#   v   info locals
+#   w   where #

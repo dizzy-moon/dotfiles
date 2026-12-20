@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Search pdf
+Comment=Search ~/Pdfs/
+Exec=sh -c 'find ~/Pdfs/ -type f -iname *.pdf -print0 | fuzzel --dmenu0 --nth-delimiter=/ --with-nth=5 | xargs -r zathura'
+Path=~/Pdfs/
+Terminal=false
+Type=Application
+Icon=fuzzel
+Categories=Utility;
+

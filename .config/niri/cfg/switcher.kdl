@@ -1,0 +1,25 @@
+
+recent-windows {
+  debounce-ms 750
+  open-delay-ms 150
+
+  highlight {
+    active-color "#7aa2f7"
+    urgent-color "#e43937"
+    padding 7
+    corner-radius 3
+  }
+
+  previews {
+    max-height 1080
+    max-scale  0.75
+  }
+
+  binds {
+    Alt+Tab         { next-window     scope="workspace"; }
+    Alt+grave       { previous-window scope="workspace"; }
+    Mod+Tab         { next-window     scope="output"; }
+    Mod+grave       { previous-window scope="output"; }
+  }
+}
+

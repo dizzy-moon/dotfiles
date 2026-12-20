@@ -1,0 +1,7 @@
+
+spawn-at-startup "noctalia"
+spawn-sh-at-startup "bluetoothctl power off"
+spawn-sh-at-startup "nmcli radio wifi off"
+spawn-sh-at-startup "sleep 2 && noctalia msg volume-set 55"
+spawn-sh-at-startup "sleep 2 && keepassxc"
+
