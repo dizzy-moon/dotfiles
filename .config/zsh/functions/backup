@@ -1,0 +1,33 @@
+
+function bu2usb(){
+
+  local mount_point="/run/media/moon/backup"
+
+  if ! mountpoint -q "$mount_point"; then
+      echo "USB not mounted at $mount_point. Aborting."
+      return 1
+  fi
+
+  rsync -av --delete $HOME/.ssh      "$mount_point"
+  rsync -av --delete $HOME/Documents "$mount_point"
+  rsync -av --delete $HOME/Music     "$mount_point"
+  rsync -av --delete $HOME/Pdfs      "$mount_point"
+  rsync -av --delete $HOME/Pictures  "$mount_point"
+  rsync -av --delete $HOME/Projects  "$mount_point"
+  rsync -av --delete $HOME/scripts   "$mount_point"
+  rsync -av $HOME/.config/zsh/zsh_history "$mount_point/zsh/"
+
+  if [[ -e "$mount_point/dotfiles" ]]; then
+      git -C "$mount_point/dotfiles" pull
+  else
+      git clone git@github.com:dizzy-moon/dotfiles.git "$mount_point/dotfiles"
+  fi
+
+  if [[ -e "$mount_point/notes" ]]; then
+      git -C "$mount_point/notes" pull
+  else
+      git clone git@github.com:dizzy-moon/notes.git "$mount_point/notes"
+  fi
+
+  return 0
+}

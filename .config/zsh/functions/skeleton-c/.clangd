@@ -1,0 +1,26 @@
+CompileFlags:
+  # Strip GCC-only flags that clangd doesn't recognize or complains about
+  Remove:
+    - -Wmaybe-uninitialized
+    - -Wlogical-op
+    - -Wduplicated-cond
+    - -Wduplicated-branches
+    - -fvar-tracking-assignments
+
+Diagnostics:
+  # Keep clangd's unused-include hints helpful without being noisy on umbrella headers
+  UnusedIncludes: Strict
+  MissingIncludes: Strict
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - performance-*
+    Remove:
+      - bugprone-easily-swappable-parameters
+      - bugprone-narrowing-conversions
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+  Designators: Yes
