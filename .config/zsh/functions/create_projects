@@ -11,7 +11,7 @@ skeleton-c() {
   # is current working directory writeable?
   ! [[ -w . ]] && echo "[$PWD] is not writeable." >&2 && return 1
 
-  cp -R "$ZDOTDIR/functions/skeleton-c/" "$dirname"
+  cp -R "$ZDOTDIR/skeleton-c/" "$dirname"
 
   return 0
 }
