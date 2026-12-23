@@ -42,7 +42,7 @@ compositor_blur = false
 concave_edge_corners = false
 contact_shadow = true
 enabled = true
-end = ["group:g1", "group:g2", "group:g3", "volume", "session"]
+end = ["group:g1", "group:g2", "group:g3", "volume"]
 font_family = "Noto Sans"
 font_scale = 1.0
 font_weight = 400
@@ -95,7 +95,7 @@ border_width = 1.0
 enabled = true
 fill = "surface_container"
 id = "g3"
-members = ["network", "bluetooth"]
+members = ["access_point_toggle", "network", "bluetooth"]
 opacity = 0.75
 padding = 5.0
 
@@ -861,6 +861,15 @@ effects = true
 enabled = true
 refresh_minutes = 30
 unit = "metric"
+
+[widget.access_point_toggle]
+glyph = "access-point"
+label = ""
+tooltip = "Toggle Access Point"
+type = "custom_button"
+
+[widget.access_point_toggle.actions]
+left = "exec zsh -ic hotspot_toggle"
 
 [widget.active_window]
 colorize_icons = true

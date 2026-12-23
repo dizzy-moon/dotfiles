@@ -1,8 +1,10 @@
 
+
 function hotspot_create() {
   local IFNAME="wlan0"
   local CON_NAME="cachy-hotspot"
   local PASSWORD="cFeMAxkgShSXRAikWHhv"
+# in /etc/default/ufw set DEFAULT_FORWARD_POLICY="ACCEPT"
 
   if nmcli -g NAME connection show | grep -Fxq "$CON_NAME"; then
       if nmcli -g GENERAL.STATE connection show id "$CON_NAME" | grep -q "activated"; then
@@ -18,15 +20,21 @@ function hotspot_create() {
   nmcli connection modify $CON_NAME wifi-sec.key-mgmt wpa-psk
   nmcli connection modify $CON_NAME wifi-sec.psk "$PASSWORD"
   nmcli connection modify $CON_NAME 802-11-wireless-security.pmf 1
-
-}
-
-function hotspot_ufw(){
-  # in /etc/default/ufw set DEFAULT_FORWARD_POLICY="ACCEPT"
-  local IFNAME="wlan0"
   sudo ufw allow in on $IFNAME to any port 67 proto udp
   sudo ufw allow in on $IFNAME to any port 68 proto udp
   sudo ufw allow in on $IFNAME to any port 53 proto udp
   sudo ufw allow in on $IFNAME to any port 53 proto tcp
   sudo ufw reload
 }
+
+function hotspot_toggle(){
+  local CON_NAME="cachy-hotspot"
+  if nmcli -g GENERAL.STATE connection show id "$CON_NAME" | grep -q "activated"; then
+    nmcli connection down "$CON_NAME"
+    nmcli radio wifi off
+  else
+    nmcli radio wifi on
+    nmcli connection up "$CON_NAME"
+  fi
+}
+
