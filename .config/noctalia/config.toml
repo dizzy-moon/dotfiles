@@ -862,15 +862,6 @@ enabled = true
 refresh_minutes = 30
 unit = "metric"
 
-[widget.hotspot_toggle]
-glyph = "access-point"
-label = ""
-tooltip = "Toggle hotspot"
-type = "custom_button"
-
-[widget.hotspot_toggle.actions]
-left = "exec zsh -ic hotspot_toggle"
-
 [widget.active_window]
 colorize_icons = true
 icon_size = 14.0
@@ -898,6 +889,15 @@ middle = "none"
 [widget.date]
 format = "{:%a %d %b}"
 type = "clock"
+
+[widget.hotspot_toggle]
+glyph = "access-point"
+label = ""
+tooltip = "Toggle hotspot"
+type = "custom_button"
+
+[widget.hotspot_toggle.actions]
+left = "exec zsh -ic hotspot_toggle"
 
 [widget.input_volume]
 device = "input"
