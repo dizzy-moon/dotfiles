@@ -95,7 +95,7 @@ border_width = 1.0
 enabled = true
 fill = "surface_container"
 id = "g3"
-members = ["access_point_toggle", "network", "bluetooth"]
+members = ["hotspot_toggle", "network", "bluetooth"]
 opacity = 0.75
 padding = 5.0
 
@@ -862,13 +862,13 @@ enabled = true
 refresh_minutes = 30
 unit = "metric"
 
-[widget.access_point_toggle]
+[widget.hotspot_toggle]
 glyph = "access-point"
 label = ""
-tooltip = "Toggle Access Point"
+tooltip = "Toggle hotspot"
 type = "custom_button"
 
-[widget.access_point_toggle.actions]
+[widget.hotspot_toggle.actions]
 left = "exec zsh -ic hotspot_toggle"
 
 [widget.active_window]
