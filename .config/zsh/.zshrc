@@ -88,6 +88,7 @@ alias rtdown='gnirehtet stop'
 alias ff='fzf --preview="bat {}"'
 alias ytda='yt-dlp --ignore-config --config-locations "$XDG_CONFIG_HOME/yt-dlp/audio.txt"'
 alias ytdv='yt-dlp --ignore-config --config-locations "$XDG_CONFIG_HOME/yt-dlp/video.txt"'
+alias noctalia-config='noctalia config export full > /tmp/cfg-x.toml && vi -d ~/.config/noctalia/config.toml /tmp/cfg-x.toml'
 unalias run-help 2>/dev/null
 autoload -Uz run-help
 alias help='run-help'
