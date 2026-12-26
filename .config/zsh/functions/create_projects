@@ -16,3 +16,21 @@ skeleton-c() {
   return 0
 }
 
+
+skeleton-kotlin() {
+
+  # require directory as only argument
+  [[ $# == 0 ]] && echo "Expected directory name as only argument." >&2 && return 1
+
+  local dirname="$1"
+  # check if file already exists
+  [[ -e "$dirname" ]] && echo "[$dirname] already exists." >&2 && return 1
+
+  # is current working directory writeable?
+  ! [[ -w . ]] && echo "[$PWD] is not writeable." >&2 && return 1
+
+  cp -R "$ZDOTDIR/skeleton-kotlin/" "$dirname"
+
+  return 0
+}
+

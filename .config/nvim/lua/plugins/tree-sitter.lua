@@ -14,6 +14,7 @@ local filetypes = {
   "python",
   "asm",
   "markdown",
+  "kotlin",
 }
 
 return {
