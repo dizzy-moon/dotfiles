@@ -45,9 +45,10 @@ export FZF_DEFAULT_OPTS_FILE="$XDG_CONFIG_HOME/fzf/.fzfrc"
 export FZF_CTRL_T_OPTS='--preview="(2> /dev/null bat {} || eza --tree --colour always {})"'
 export FZF_ALT_C_OPTS='--preview "eza --tree --colour always {}"'
 
-export JAVA_HOME="/usr/lib/jvm/default"
+export JAVA_HOME="/usr/lib/jvm/java-21-openjdk"
 export ANDROID_HOME="$HOME/Android/Sdk"
+# export QT_QPA_PLATFORM=xcb
 
 typeset -U path PATH
-path=( $ANDROID_HOME/cmdline-tools/latest/bin $ANDROID_HOME/platform-tools $ANDROID_HOME/emulator $path )
 path=( "$HOME_LOCAL/bin" $path )
+path=( $ANDROID_HOME/cmdline-tools/latest/bin $ANDROID_HOME/platform-tools $ANDROID_HOME/emulator $path )
