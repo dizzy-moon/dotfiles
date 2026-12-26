@@ -89,6 +89,20 @@ return {
         },
       }
 
+      vim.lsp.config["kotlin_lsp"] = {
+        cmd = { "intellij-server", "--stdio" },
+        filetypes = { "kotlin" },
+        root_markers = {
+          "settings.gradle", -- Gradle (multi-project)
+          "settings.gradle.kts", -- Gradle (multi-project)
+          "pom.xml", -- Maven
+          "build.gradle", -- Gradle
+          "build.gradle.kts", -- Gradle
+          "workspace.json", -- Used to integrate your own build system
+        },
+        capabilities = caps,
+      }
+
       vim.api.nvim_create_autocmd("LspProgress", {
         group = vim.api.nvim_create_augroup("dzm-lsp-progress", { clear = true }),
         ---@param ev {data: {client_id: integer, params: lsp.ProgressParams}}
@@ -218,6 +232,7 @@ return {
         "tombi",
         "yamlls",
         "awk_ls",
+        "kotlin_lsp",
       },
     },
   },
@@ -237,6 +252,7 @@ return {
         "goimports",
         "delve",
         "local-lua-debugger-vscode",
+        "ktlint",
       },
     },
   },

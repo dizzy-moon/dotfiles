@@ -21,6 +21,7 @@ return {
       cpp = { "clang-format" },
       python = { "ruff_format" },
       go = { "gofmt" },
+      kotlin = { "ktlint" },
     },
     default_format_opts = {
       lsp_format = "fallback",
