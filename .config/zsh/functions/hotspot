@@ -30,12 +30,12 @@ function hotspot_create() {
 function hotspot_toggle(){
   local CON_NAME="cachy-hotspot"
   if nmcli -g GENERAL.STATE connection show id "$CON_NAME" | grep -q "activated"; then
-    noctalia msg notification-show '{"app_name":"nmcli","summary":"Toggle hotspot","body":"Stopping '"$CON_NAME"'","urgency":"normal","timeout_ms":2000,"icon":"access-point-off"}'
+    pgrep --quiet noctalia && noctalia msg notification-show '{"app_name":"nmcli","summary":"Toggle hotspot","body":"Stopping '"$CON_NAME"'","urgency":"normal","timeout_ms":2000,"icon":"access-point-off"}'
     nmcli connection down "$CON_NAME"
     nmcli radio wifi off
   else
     nmcli radio wifi on
-    noctalia msg notification-show '{"app_name":"nmcli","summary":"Toggle hotspot","body":"Starting '"$CON_NAME"'","urgency":"normal","timeout_ms":2000,"icon":"access-point"}'
+    pgrep --quiet noctalia && noctalia msg notification-show '{"app_name":"nmcli","summary":"Toggle hotspot","body":"Starting '"$CON_NAME"'","urgency":"normal","timeout_ms":2000,"icon":"access-point"}'
     nmcli connection up "$CON_NAME"
   fi
 }
