@@ -25,11 +25,16 @@ return {
     },
     default_format_opts = {
       lsp_format = "fallback",
+      timeout_ms = 5000,
     },
     format_on_save = {
       lsp_format = "fallback",
-      timeout_ms = 500,
+      timeout_ms = 5000,
     },
-    formatters = {},
+    formatters = {
+      ktlint = {
+        timeout_ms = 5000,
+      },
+    },
   },
 }
