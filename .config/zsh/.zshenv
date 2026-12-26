@@ -49,5 +49,5 @@ export JAVA_HOME="/usr/lib/jvm/default"
 export ANDROID_HOME="$HOME/Android/Sdk"
 
 typeset -U path PATH
-path=( "$HOME_LOCAL/bin" $path )
 path=( $ANDROID_HOME/cmdline-tools/latest/bin $ANDROID_HOME/platform-tools $ANDROID_HOME/emulator $path )
+path=( "$HOME_LOCAL/bin" $path )
