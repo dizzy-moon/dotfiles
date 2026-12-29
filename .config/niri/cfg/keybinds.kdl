@@ -76,8 +76,8 @@ binds {
   Mod+0                  repeat=false { maximize-column; }
 
   Mod+Space              repeat=false { switch-preset-column-width; }
-  Mod+M                  repeat=false { fullscreen-window; }
-  Mod+Shift+M            repeat=false { maximize-window-to-edges; }
+  Mod+Shift+M            repeat=false { fullscreen-window; }
+  Mod+M                  repeat=false { maximize-window-to-edges; }
   Mod+F                  repeat=false { toggle-window-floating; }
   Mod+Shift+F            repeat=false { switch-focus-between-floating-and-tiling; }
 
