@@ -1,0 +1,33 @@
+id = "dizzy-moon/hotspot-toggle"
+name = "Toggle Hotspot"
+version = "1.0.0"
+plugin_api = 39
+author = "dizzy-moon"
+
+[[widget]]
+id = "hotspot-toggle"
+entry = "widget.luau"
+
+[[widget.setting]]
+key = "label"
+type = "string"
+label_key = "settings.label.label"
+default = ""
+
+[[widget.setting]]
+key = "glyph_on"
+type = "glyph"
+label_key = "settings.glyph_on.label"
+default = "access-point"
+
+[[widget.setting]]
+key = "glyph_off"
+type = "glyph"
+label_key = "settings.glyph_off.label"
+default = "access-point-off"
+
+[[widget.setting]]
+key = "hotspot_toggle_function"
+type = "string"
+label_key = "settings.hotspot_toggle_function.label"
+default = "hotspot_toggle"

@@ -95,7 +95,7 @@ border_width = 1.0
 enabled = true
 fill = "surface_container"
 id = "g3"
-members = ["hotspot_toggle", "network", "bluetooth"]
+members = ["hotspot-toggle", "network", "bluetooth"]
 opacity = 0.75
 padding = 5.0
 
@@ -521,7 +521,7 @@ wifi = true
 
 [plugins]
 auto_update = "none"
-enabled = []
+enabled = ["dizzy-moon/access-point-toggle", "dizzy-moon/hotspot-toggle"]
 
 [[plugins.source]]
 enabled = true
@@ -534,6 +534,12 @@ enabled = true
 kind = "git"
 location = "https://github.com/noctalia-dev/community-plugins"
 name = "community"
+
+[[plugins.source]]
+enabled = true
+kind = "path"
+location = "~/.config/noctalia/plugins"
+name = "dizzy-moon"
 
 [shell]
 app_icon_color = "on_surface"
@@ -890,14 +896,8 @@ middle = "none"
 format = "{:%a %d %b}"
 type = "clock"
 
-[widget.hotspot_toggle]
-glyph = "access-point"
-label = ""
-tooltip = "Toggle hotspot"
-type = "custom_button"
-
-[widget.hotspot_toggle.actions]
-left = "exec zsh -ic hotspot_toggle"
+[widget.hotspot-toggle]
+type = "dizzy-moon/hotspot-toggle:hotspot-toggle"
 
 [widget.input_volume]
 device = "input"

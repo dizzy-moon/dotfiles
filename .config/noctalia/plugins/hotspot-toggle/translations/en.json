@@ -1,0 +1,27 @@
+{
+  "tooltip": "Toggle WiFi Hotspot",
+  "settings": {
+    "label": {
+      "label": "Custom Label"
+    },
+    "glyph_on": {
+      "label": "Glyph for on"
+    },
+    "glyph_off": {
+      "label": "Glyph for off"
+    },
+    "hotspot_toggle_function": {
+      "label": "Function for toggle"
+    }
+  },
+  "messages": {
+    "info": {
+      "hotspot_up": "Enabled hotspot",
+      "hotspot_down": "Disabled hotspot"
+    },
+    "error": {
+      "async_timeout": "Function call timed out.",
+      "missing_function": "No shell function specified."
+    }
+  }
+}
