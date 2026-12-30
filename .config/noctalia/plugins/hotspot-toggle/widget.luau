@@ -1,3 +1,5 @@
+--!nolint FunctionUnused
+
 noctalia.setUpdateInterval(5000)
 
 local label = noctalia.getConfig("label")

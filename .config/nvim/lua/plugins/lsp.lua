@@ -40,6 +40,23 @@ return {
         },
       })
 
+      vim.lsp.config("luau_lsp", {
+        cmd = {
+          "luau-lsp",
+          "lsp",
+          "--definitions:@noctalia=/home/moon/.config/noctalia/resources/noctalia.d.luau",
+        },
+        filetypes = { "luau" },
+        root_markers = { ".luaurc", ".git" },
+        settings = {
+          ["luau-lsp"] = {
+            platform = {
+              type = "standard",
+            },
+          },
+        },
+      })
+
       vim.lsp.config["rust_analyzer"] = {
         cmd = { "rust-analyzer" },
         filetypes = { "rust" },
@@ -225,6 +242,7 @@ return {
         "clangd",
         "gopls",
         "lua_ls",
+        "luau_lsp",
         "marksman",
         "ruff",
         "rust_analyzer",

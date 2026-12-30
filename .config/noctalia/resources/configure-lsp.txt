@@ -1,0 +1,19 @@
+
+# curl -O https://raw.githubusercontent.com/noctalia-dev/official-plugins/main/noctalia.d.luau
+
+      vim.lsp.config("luau_lsp", {
+        cmd = {
+          "luau-lsp",
+          "lsp",
+          "--definitions:@noctalia=/home/moon/.config/noctalia/resources/noctalia.d.luau",
+        },
+        filetypes = { "luau" },
+        root_markers = { ".luaurc", ".git", },
+        settings = {
+          ["luau-lsp"] = {
+            platform = {
+              type = "standard",
+            },
+          },
+        },
+      })
