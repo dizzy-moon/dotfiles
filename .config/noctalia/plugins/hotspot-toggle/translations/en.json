@@ -11,7 +11,10 @@
       "label": "Glyph for off"
     },
     "hotspot_toggle_function": {
-      "label": "Function for toggle"
+      "label": "Hotspot Toggle function"
+    },
+    "hotspot_state_function": {
+      "label": "Hotspot State function"
     }
   },
   "messages": {

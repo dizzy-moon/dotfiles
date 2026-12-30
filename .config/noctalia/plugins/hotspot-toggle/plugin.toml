@@ -31,3 +31,9 @@ key = "hotspot_toggle_function"
 type = "string"
 label_key = "settings.hotspot_toggle_function.label"
 default = "hotspot_toggle"
+
+[[widget.setting]]
+key = "hotspot_state_function"
+type = "string"
+label_key = "settings.hotspot_state_function.label"
+default = "hotspot_state"

@@ -1,17 +1,30 @@
 --!nolint FunctionUnused
 
-noctalia.setUpdateInterval(5000)
-
 local label = noctalia.getConfig("label")
+local tooltip = noctalia.tr("tooltip")
 local glyph_on = noctalia.getConfig("glyph_on")
 local glyph_off = noctalia.getConfig("glyph_off")
-local glyph = glyph_off
 local hotspot_toggle_function = noctalia.getConfig("hotspot_toggle_function")
+local hotspot_state_function = noctalia.getConfig("hotspot_state_function")
+local glyph = "wifi-question"
 
-barWidget.setTooltip(noctalia.tr("tooltip"))
+barWidget.setTooltip(tooltip)
 
 function update()
+	if hotspot_state_function and hotspot_state_function ~= "" then
+		noctalia.runAsync({ "zsh", "-ic", hotspot_state_function }, function(res)
+			if res.timedOut then
+				noctalia.notifyError("Timed out", noctalia.tr("messages.error.async_timeout"))
+			end
+			if res.exitCode == 0 then
+				glyph = glyph_on
+			else
+				glyph = glyph_off
+			end
+		end, 1000)
+	end
 	render()
+	noctalia.setUpdateInterval(5000)
 end
 
 function render()
