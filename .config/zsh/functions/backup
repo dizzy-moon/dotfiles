@@ -29,5 +29,7 @@ function bu2usb(){
       git clone git@github.com:dizzy-moon/notes.git "$mount_point/notes"
   fi
 
+  sync
+
   return 0
 }
